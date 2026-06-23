@@ -9,6 +9,12 @@ import ru.alexberd.retrodungeon.world.CollisionSystem;
 import ru.alexberd.retrodungeon.world.Level;
 import ru.alexberd.retrodungeon.world.Player;
 
+/**
+ * Обновляет врагов и применяет к ним попадания игрока.
+ *
+ * <p>Система отвечает за обнаружение игрока, движение, ближние атаки,
+ * дальние атаки снарядами, смерть, звуки и выбор цели при выстреле.</p>
+ */
 public class EnemySystem {
     private static final float SHOT_HALF_ANGLE = (float) Math.toRadians(4f);
     private static final float PLAYER_VIEW_HALF_FOV = (float) Math.toRadians(34f);
@@ -88,6 +94,8 @@ public class EnemySystem {
             } else if (canAttack(enemy, player, level, distance)) {
                 attack(enemy, projectiles, player);
             } else {
+                // Если игрок виден, враг двигается напрямую. Если видимость потеряна,
+                // он идёт к последней известной клетке, чтобы не застревать на углах.
                 moveTowardPlayer(enemy, player, level, hasLineOfSight, distance, delta);
             }
         }

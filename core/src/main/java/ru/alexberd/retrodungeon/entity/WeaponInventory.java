@@ -6,6 +6,12 @@ import ru.alexberd.retrodungeon.game.AudioManager;
 import ru.alexberd.retrodungeon.world.Level;
 import ru.alexberd.retrodungeon.world.Player;
 
+/**
+ * Хранит оружие игрока и управляет активным слотом.
+ *
+ * <p>Каждый слот содержит игровую модель оружия и его анимированный вид. Это позволяет
+ * переключать оружие без смешивания логики боезапаса и отрисовки.</p>
+ */
 public class WeaponInventory {
     private final Array<WeaponSlot> weapons = new Array<>();
     private final AudioManager audioManager;

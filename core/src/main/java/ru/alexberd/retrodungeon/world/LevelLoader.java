@@ -12,6 +12,12 @@ import ru.alexberd.retrodungeon.entity.PickupDefinition;
 import ru.alexberd.retrodungeon.entity.PickupDefinitions;
 import ru.alexberd.retrodungeon.entity.PickupSpawn;
 
+/**
+ * Загружает текстовый уровень из assets и преобразует символы карты в игровые данные.
+ *
+ * <p>Loader отвечает за валидацию прямоугольной карты, создание стен, спавнов врагов,
+ * предметов, точки старта игрока и точек выхода.</p>
+ */
 public class LevelLoader {
     public Level load(String path) {
         FileHandle file = Gdx.files.internal(path);

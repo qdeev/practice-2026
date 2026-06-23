@@ -23,6 +23,12 @@ import ru.alexberd.retrodungeon.world.FloorCeilingDefinition;
 import ru.alexberd.retrodungeon.world.Level;
 import ru.alexberd.retrodungeon.world.Player;
 
+/**
+ * Отрисовывает игровой мир от первого лица.
+ *
+ * <p>Стены рисуются raycasting-столбцами, пол и потолок - shader-ом, а динамические
+ * объекты отображаются как billboard-спрайты с учётом глубины стен.</p>
+ */
 public class WorldRenderer {
     private static final int COLUMN_WIDTH = 2;
     private static final String PORTAL_TEXTURE_PATH = "textures/exits/portal/portral.png";
@@ -83,6 +89,8 @@ public class WorldRenderer {
             int sourceX = Math.max(0, Math.min(texture.getWidth() - 1, (int) (hit.getWallX() * texture.getWidth())));
 
             for (int bufferX = x; bufferX < Math.min(screenWidth, x + COLUMN_WIDTH + 1); bufferX++) {
+                // Depth buffer нужен спрайтам: так враги, предметы и портал могут
+                // частично скрываться за стенами, а не рисоваться поверх всего.
                 depthBuffer[bufferX] = hit.getDistance();
             }
 
@@ -123,6 +131,8 @@ public class WorldRenderer {
                                 Array<Pickup> pickups, boolean portalActive, int screenWidth, int screenHeight) {
         Array<BillboardRenderItem> items = collectBillboards(level, player, enemies, projectiles, pickups,
             portalActive, screenWidth, screenHeight);
+        // Рисуем дальние billboard-объекты первыми, чтобы ближние корректно
+        // перекрывали их без отдельного z-buffer для спрайтов.
         items.sort(new Comparator<BillboardRenderItem>() {
             @Override
             public int compare(BillboardRenderItem first, BillboardRenderItem second) {
@@ -393,6 +403,8 @@ public class WorldRenderer {
         transparent.setBlending(Pixmap.Blending.None);
         transparent.drawPixmap(source, 0, 0);
 
+        // У портала исходный PNG без alpha-канала. Удаляем только чёрный фон,
+        // связанный с краями изображения, чтобы тёмная середина портала сохранилась.
         int width = source.getWidth();
         int height = source.getHeight();
         boolean[] visited = new boolean[width * height];
@@ -484,6 +496,8 @@ public class WorldRenderer {
     }
 
     private String floorCeilingFragmentShader() {
+        // Shader вычисляет floor/ceiling casting на GPU. Это сильно разгружает CPU
+        // на Android по сравнению с ручной построчной отрисовкой.
         return "#ifdef GL_ES\n"
             + "precision mediump float;\n"
             + "#endif\n"

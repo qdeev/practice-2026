@@ -6,6 +6,13 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ObjectMap;
 
+/**
+ * Единая точка управления музыкой, звуками и громкостью.
+ *
+ * <p>Музыка переключается между экранами, а короткие звуки кэшируются после первой
+ * загрузки. Итоговая громкость считается из общей громкости и отдельной громкости
+ * музыки или эффектов.</p>
+ */
 public class AudioManager implements Disposable {
     private static final String MENU_MUSIC_PATH = "sounds/music/menu.ogg";
     private static final String LEVEL_MUSIC_PATH = "sounds/music/level01.ogg";

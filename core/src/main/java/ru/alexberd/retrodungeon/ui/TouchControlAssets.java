@@ -5,6 +5,12 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.Disposable;
 
+/**
+ * Загружает текстуры мобильного управления.
+ *
+ * <p>Сгенерированные PNG используют пурпурный фон вместо alpha-канала, поэтому при
+ * загрузке фон удаляется и текстуры уменьшаются до рабочего размера.</p>
+ */
 public class TouchControlAssets implements Disposable {
     private static final int CIRCLE_SIZE = 256;
     private static final String CONTROLS_PATH = "textures/ui/controls/";
@@ -55,6 +61,8 @@ public class TouchControlAssets implements Disposable {
             for (int x = 0; x < source.getWidth(); x++) {
                 int pixel = source.getPixel(x, y);
                 boolean background = isMagentaBackground(pixel);
+                // Генератор сделал фон не строго #FF00FF, поэтому используем допуск
+                // по оттенку, а не точное сравнение одного цвета.
                 keyed.drawPixel(x, y, background ? pixel & 0xffffff00 : pixel | 0x000000ff);
                 if (!background) {
                     minX = Math.min(minX, x);

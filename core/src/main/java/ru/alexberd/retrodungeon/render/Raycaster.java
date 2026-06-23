@@ -6,6 +6,12 @@ import ru.alexberd.retrodungeon.world.Tile;
 import ru.alexberd.retrodungeon.world.WallDefinition;
 import ru.alexberd.retrodungeon.world.WallDefinitions;
 
+/**
+ * Выпускает лучи по сеточной карте и находит ближайшую блокирующую стену.
+ *
+ * <p>Используется DDA-алгоритм: луч переходит от клетки к клетке, пока не встретит
+ * стену или не достигнет максимальной дистанции.</p>
+ */
 public class Raycaster {
     private static final float FOV = (float) Math.toRadians(60f);
     private static final float MAX_DISTANCE = 32f;
@@ -59,6 +65,8 @@ public class Raycaster {
         float distance = MAX_DISTANCE;
 
         for (int i = 0; i < MAX_DISTANCE * 2f; i++) {
+            // DDA выбирает ближайшую следующую вертикальную или горизонтальную
+            // границу клетки, поэтому не требуется идти по лучу мелкими шагами.
             if (sideDistX < sideDistY) {
                 sideDistX += deltaDistX;
                 mapX += stepX;

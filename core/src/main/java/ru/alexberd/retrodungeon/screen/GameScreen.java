@@ -49,6 +49,13 @@ import ru.alexberd.retrodungeon.world.Level;
 import ru.alexberd.retrodungeon.world.LevelLoader;
 import ru.alexberd.retrodungeon.world.Player;
 
+/**
+ * Основной игровой экран уровня.
+ *
+ * <p>Класс связывает ввод, состояние игрока, врагов, оружие, предметы, портал победы,
+ * отрисовку мира и HUD. Игровая логика вынесена в отдельные системы, поэтому здесь
+ * остаётся роль координатора кадра и переходов между состояниями.</p>
+ */
 public class GameScreen extends ScreenAdapter {
     private static final String LEVEL_PATH = "levels/level01.txt";
     private static final float FIRE_BUTTON_RADIUS = 90f;
@@ -456,6 +463,8 @@ public class GameScreen extends ScreenAdapter {
             return;
         }
 
+        // Портал появляется не мгновенно: короткая пауза даёт игроку понять,
+        // что зачистка закончилась, а звук открытия становится заметнее.
         portalOpenTime += Math.min(delta, 0.1f);
         if (portalOpenTime >= PORTAL_OPEN_DELAY) {
             portalActive = true;
